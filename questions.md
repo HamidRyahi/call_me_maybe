@@ -1,0 +1,20 @@
+- What are LLMs?
+- What are 0.6B parameter?
+- mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+- uv package manager
+- pydantic
+- numpy
+- dspy, pytorch, huggingface package, transformers, outlines.
+- llm_sdk package
+- argparse
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
