@@ -1,46 +1,72 @@
 """"""
-import sys
-from typing import Dict, List
-from pprint import pprint
+from argparse import ArgumentParser, Namespace
+from pathlib import Path
+from typing import List
+from llm_sdk import Small_LLM_Model
+from src.models import FunctionCallingTest, FunctionDefinition, FunctionResult
+from src.io_operations import parse_function_definitions, parse_function_tests
+from src.decoder import ConstrainedDecoder
 
 
-VALID_ARGS: List[str] = [
-    "--functions_definition",
-    "--input",
-    "--output"
-]
-DEFAULT_TESTS_PATH: str = "data/input/function_calling_tests.json"
-DEFAULT_DEFINITION_PATH: str = "data/input/functions_definition.json"
-DEFAULT_OUTPUT_PATH: str = "data/input/function_calls.json"
+DEFAULT_FUNCTIONS_DEFINITION: str = "data/input/functions_definition.json"
+DEFAULT_INPUT: str = "data/input/function_calling_tests.json"
+DEFAULT_OUTPUT: str = "data/output/function_calls.json"
 
 
-
-def main() -> None:
+def parse_arguments() -> Namespace:
     """"""
-    args: List[str] = sys.argv[1:]
+    parser: ArgumentParser = ArgumentParser(
+        description="Function calling system using constrained decoding."
+    )
 
-    if len(args) != 6:
-        print("Not enough arguments", file=sys.stderr)
-        sys.exit()
+    parser.add_argument(
+        "--functions_definition",
+        type=Path,
+        default=Path("data/input/functions_definition.json"),
+        help="Path to the function definitions JSON file",
+    )
 
-    args_map: Dict[str, str] = {}
+    parser.add_argument(
+        "--input",
+        type=Path,
+        default=Path("data/input/function_calling_tests.json"),
+        help="Path to the input JSON file",
+    )
 
-    for i in range(0, len(args), 2):
-        user_arg = args[i].lower().strip()
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("data/output/function_calls.json"),
+        help="Path to the output JSON file",
+    )
 
-        if user_arg in VALID_ARGS:
-            args_map[user_arg] = args[i + 1]
-            VALID_ARGS.remove(user_arg)
-        else:
-            print(f"'{user_arg}' is not a valid argument, usage:",
-                  file=sys.stderr)
-            sys.exit()
+    return parser.parse_args()
 
-    pprint(args_map)
 
-    definitions_path = args_map.get("--functions_definition", None)
-    tests_path = args_map.get("--input", None)
-    output_path = args_map.get("--output", None)
+def main():
+    """"""
+    args: Namespace = parse_arguments()
+
+    functions_definition_file = args.functions_definition
+    input_file = args.input
+    output_file = args.output
+
+    # for path in (functions_definition, input_file):
+    #     if not path.is_file():
+    #         raise FileNotFoundError(
+    #             f"Input file does not exist: {path}"
+    #         )
+
+    # output_file.parent.mkdir(parents=True, exist_ok=True)
+
+    functions_definitions: List[FunctionDefinition] = parse_function_definitions(
+        functions_definition_file)
+
+    functions_tests: List[FunctionCallingTest] = parse_function_tests(input_file)
+
+    llm: Small_LLM_Model = Small_LLM_Model()
+    decoder: ConstrainedDecoder = ConstrainedDecoder()
+    results: List[FunctionResult] = []
 
 
 if __name__ == "__main__":

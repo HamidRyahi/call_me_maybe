@@ -1,7 +1,18 @@
-Let's go deeper, I want you to be able to replay this in your own head, not just recognize the word "self-attention". Since you're at 1337 and interested in AI, this is a really solid foundation. Picture this: transformer is a sequence model. It was introduced in 2017 in the paper, "Attention is All You Need". Instead of reading words one by one, it learns how different parts of the sequence. First, Text into tokens, little pieces, then give each token a number. Second, those numbers become embeddings, meaning the model turns each token into a vector, like a list of learned numbers. Third, the model adds positional info so it knows the word order. Fourth, self-attention. That's where each token looks at the others to see what's important. Fifth, the feed forward step, which transforms the information inside each token. Sixth, residual connections and normalization, which help the network train smoothly. Seventh, repeat those blocks many times. Eighth, predict the next word. Quick memory test, what's the purpose of tokenization in a transformer?
+Transformer is a sequence model.
+It was introduced in 2017 in the paper, "Attention is All You Need".
+Instead of reading words one by one, it learns how different parts of the sequence.
+First, Text into tokens, little pieces, then give each token a number.
+Second, those numbers become embeddings, meaning the model turns each token into a vector, like a list of learned numbers.
+Third, the model adds positional info so it knows the word order.
+Fourth, self-attention. That's where each token looks at the others to see what's important.
+Fifth, the feed forward step, which transforms the information inside each token.
+Sixth, residual connections and normalization, which help the network train smoothly.
+Seventh, repeat those blocks many times.
+Eighth, predict the next word.
+
+Quick memory test, what's the purpose of tokenization in a transformer?
 Let's go deeper. I want you to finish this explanation with a mental model of Transformers that you can actually reproduce from memory, not just recognize when someone mentions the word self-attention.
 
-Since you're studying at 1337 and interested in AI, understanding this architecture is a really useful foundation for understanding LLMs such as GPT.
 1. What exactly is a Transformer?
 A Transformer is a neural network architecture designed to process sequences of data, especially text.
 
